@@ -6,8 +6,12 @@ const initialize_db = async () => {
     throw new Error("MONGO_URI is not defined in environment variables.");
   }
 
-  await mongoose.connect(URI);
-  console.log("Successfully connected to db.");
+  await mongoose
+    .connect(URI)
+    .then(() => {
+      console.log("Successfully connected to db.");
+    })
+    .catch((err) => console.log(err));
 };
 
 module.exports = { initialize_db };
